@@ -238,7 +238,8 @@ footer.site .bottom{border-top:1px solid #23233a;padding-top:22px;display:flex;j
   .legal thead{display:none}
   .legal tr{border-bottom:1px solid var(--line);padding:8px 0}
   .legal td{border:0;padding:3px 0}
-  .compare th,.compare td{padding:12px}
+  .compare{font-size:14px}
+  .compare th,.compare td{padding:10px 8px;hyphens:auto}
   footer.site .cols{grid-template-columns:1fr}
 }
 
