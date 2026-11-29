@@ -77,7 +77,7 @@
   var bar = document.createElement('div');
   bar.className = 'launch-bar';
   bar.innerHTML = en
-    ? '<div class="wrap"><span><strong>Milligate launches soon</strong> on the App Store and Google Play. Organizers can already set up their events.</span><a href="' + base + 'partner/">Set up your event</a><a href="' + base + 'warteliste/">Notify me</a></div>'
+    ? '<div class="wrap"><span><strong>Milligate launches soon</strong> on the App Store and Google Play. Organizers can already set up their events.</span><a href="https://studio.milligateapp.com/register">Set up your event</a><a href="' + base + 'warteliste/" hreflang="de">Notify me (form in German)</a></div>'
     : '<div class="wrap"><span><strong>Milligate startet in Kürze</strong> im App Store und bei Google Play. Veranstalter können ihr Event schon jetzt anlegen.</span><a href="' + base + 'partner/">Event anlegen</a><a href="' + base + 'warteliste/">Zum Start benachrichtigen</a></div>';
   var top = document.querySelector('header.top');
   if (top) top.parentNode.insertBefore(bar, top);
