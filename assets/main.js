@@ -50,7 +50,8 @@
     var update = function () {
       var p = Math.max(0, parseFloat(String(price.value).replace(',', '.')) || 0);
       var q = Math.max(0, Math.floor(parseFloat(qty.value) || 0));
-      document.getElementById('oBuyer').textContent = fmt.format(p + Math.min(6.99, 0.89 + Math.round(p * 2.9) / 100));
+      document.getElementById('oBuyer').textContent = p > 0 ? fmt.format(p + Math.min(6.99, 0.89 + Math.round(p * 2.9) / 100)) : '–';
+      document.getElementById('oFree').hidden = p > 0;
       document.getElementById('oFee').textContent = fmt.format(0);
       document.getElementById('oPerTicket').textContent = fmt.format(p);
       document.getElementById('oTotal').textContent = fmt.format(p * q);
@@ -77,7 +78,7 @@
   var bar = document.createElement('div');
   bar.className = 'launch-bar';
   bar.innerHTML = en
-    ? '<div class="wrap"><span><strong>Milligate launches soon</strong> on the App Store and Google Play. Organizers can already set up their events.</span><a href="' + base + 'partner/">Set up your event</a><a href="' + base + 'warteliste/">Notify me</a></div>'
+    ? '<div class="wrap"><span><strong>Milligate launches soon</strong> on the App Store and Google Play. Organizers can already set up their events.</span><a href="https://studio.milligateapp.com/register">Set up your event</a><a href="' + base + 'warteliste/" hreflang="de">Notify me (form in German)</a></div>'
     : '<div class="wrap"><span><strong>Milligate startet in Kürze</strong> im App Store und bei Google Play. Veranstalter können ihr Event schon jetzt anlegen.</span><a href="' + base + 'partner/">Event anlegen</a><a href="' + base + 'warteliste/">Zum Start benachrichtigen</a></div>';
   var top = document.querySelector('header.top');
   if (top) top.parentNode.insertBefore(bar, top);
@@ -160,7 +161,7 @@
     var fee = Math.min(6.99, 0.89 + Math.round(target * 2.9) / 100);
     document.getElementById('pc-break').textContent = fmt.format(Math.ceil(breakEven * 100) / 100);
     document.getElementById('pc-target').textContent = fmt.format(Math.ceil(target * 100) / 100);
-    document.getElementById('pc-buyer').textContent = fmt.format(Math.ceil(target * 100) / 100 + fee);
+    document.getElementById('pc-buyer').textContent = target > 0 ? fmt.format(Math.ceil(target * 100) / 100 + fee) : '–';
   };
   els.forEach(function (e) { e.addEventListener('input', update); });
   update();

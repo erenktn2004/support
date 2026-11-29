@@ -133,6 +133,8 @@ section.alt{background:var(--soft)}
 .calc .total span{font-weight:700;color:#166534}
 .calc .total strong{font-size:30px;font-weight:800;color:#166534;letter-spacing:-.6px}
 .calc small{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+.calc-free{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink)}
+.calc-free[hidden]{display:none}
 
 .price-card{background:#fff;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;border-radius:26px;padding:36px}
 .price-card .big{font-size:clamp(46px,6vw,64px);font-weight:800;letter-spacing:-2px;line-height:1}
@@ -194,6 +196,7 @@ section.alt{background:var(--soft)}
 .legal table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
 .legal th,.legal td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
 .legal th{background:var(--soft)}
+.legal h1{hyphens:auto;overflow-wrap:break-word}
 .imp{display:grid;grid-template-columns:230px 1fr;gap:12px 24px;margin:0}
 .imp dt{font-weight:700}
 .imp dd{margin:0;color:#33334a}
@@ -213,7 +216,7 @@ footer.site .bottom{border-top:1px solid #23233a;padding-top:22px;display:flex;j
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 @media (max-width:980px){
-  .hero .wrap,.split,.support-grid,.cta-band{grid-template-columns:1fr}
+  .hero .wrap,.split,.support-grid,.cta-band{grid-template-columns:minmax(0,1fr)}
   .grid3,.steps{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}
   footer.site .cols{grid-template-columns:1fr 1fr}
@@ -238,8 +241,14 @@ footer.site .bottom{border-top:1px solid #23233a;padding-top:22px;display:flex;j
   .legal thead{display:none}
   .legal tr{border-bottom:1px solid var(--line);padding:8px 0}
   .legal td{border:0;padding:3px 0}
-  .compare th,.compare td{padding:12px}
+  .compare{font-size:14px}
+  .compare th,.compare td{padding:10px 8px;hyphens:auto}
   footer.site .cols{grid-template-columns:1fr}
+  .calc input{min-width:0}
+}
+@media (max-width:400px){
+  .price-card,.calc{padding:24px 20px}
+  .calc .total strong{font-size:26px}
 }
 
 .launch-bar{background:var(--ink);color:#fff;font-size:14px;line-height:1.45}
