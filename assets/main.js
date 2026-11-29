@@ -47,11 +47,13 @@
     var fmt = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR' });
     var price = document.getElementById('cPrice');
     var qty = document.getElementById('cQty');
+    var feeCents = function (c) { return c <= 0 ? 0 : Math.min(799, 69 + Math.round(c * 300 / 10000)); };
     var update = function () {
       var p = Math.max(0, parseFloat(String(price.value).replace(',', '.')) || 0);
       var q = Math.max(0, Math.floor(parseFloat(qty.value) || 0));
-      document.getElementById('oBuyer').textContent = p > 0 ? fmt.format(p + Math.min(6.99, 0.89 + Math.round(p * 2.9) / 100)) : '–';
-      document.getElementById('oFree').hidden = p > 0;
+      var cents = Math.round(p * 100);
+      document.getElementById('oBuyer').textContent = fmt.format((cents + feeCents(cents)) / 100);
+      document.getElementById('oFree').hidden = cents > 0;
       document.getElementById('oFee').textContent = fmt.format(0);
       document.getElementById('oPerTicket').textContent = fmt.format(p);
       document.getElementById('oTotal').textContent = fmt.format(p * q);
@@ -154,14 +156,15 @@
   if (els.some(function (e) { return !e; })) return;
   var fmt = new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR' });
   var num = function (e) { return Math.max(0, parseFloat(String(e.value).replace(',', '.')) || 0); };
+  var feeCents = function (c) { return c <= 0 ? 0 : Math.min(799, 69 + Math.round(c * 300 / 10000)); };
   var update = function () {
     var fix = num(els[0]), variable = num(els[1]), guests = Math.max(1, Math.floor(num(els[2]))), goal = num(els[3]);
     var breakEven = fix / guests + variable;
     var target = (fix + goal) / guests + variable;
-    var fee = Math.min(6.99, 0.89 + Math.round(target * 2.9) / 100);
+    var targetCents = Math.ceil(target * 100);
     document.getElementById('pc-break').textContent = fmt.format(Math.ceil(breakEven * 100) / 100);
-    document.getElementById('pc-target').textContent = fmt.format(Math.ceil(target * 100) / 100);
-    document.getElementById('pc-buyer').textContent = target > 0 ? fmt.format(Math.ceil(target * 100) / 100 + fee) : '–';
+    document.getElementById('pc-target').textContent = fmt.format(targetCents / 100);
+    document.getElementById('pc-buyer').textContent = fmt.format((targetCents + feeCents(targetCents)) / 100);
   };
   els.forEach(function (e) { e.addEventListener('input', update); });
   update();
