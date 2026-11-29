@@ -133,6 +133,8 @@ section.alt{background:var(--soft)}
 .calc .total span{font-weight:700;color:#166534}
 .calc .total strong{font-size:30px;font-weight:800;color:#166534;letter-spacing:-.6px}
 .calc small{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+.calc-free{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink)}
+.calc-free[hidden]{display:none}
 
 .price-card{background:#fff;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;border-radius:26px;padding:36px}
 .price-card .big{font-size:clamp(46px,6vw,64px);font-weight:800;letter-spacing:-2px;line-height:1}
