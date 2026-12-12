@@ -210,3 +210,38 @@
   els.forEach(function (e) { e.addEventListener('input', update); });
   update();
 })();
+(function () {
+  var bar = document.getElementById('ratgeberFilter');
+  if (!bar) return;
+  var groups = Array.prototype.filter.call(document.querySelectorAll('.hub-group[data-cat]'), function (g) {
+    var has = !!g.querySelector('.tile');
+    if (!has) g.hidden = true;
+    return has;
+  });
+  if (groups.length < 2) return;
+  var chips = [];
+  var make = function (key, label, count) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('data-filter-cat', key);
+    b.innerHTML = label + (count ? '<small>' + count + '</small>' : '');
+    b.addEventListener('click', function () { apply(key, true); });
+    bar.appendChild(b);
+    chips.push(b);
+  };
+  var apply = function (key, push) {
+    var valid = groups.some(function (g) { return g.getAttribute('data-cat') === key; });
+    if (!valid) key = '';
+    groups.forEach(function (g) { g.hidden = key !== '' && g.getAttribute('data-cat') !== key; });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-filter-cat') === key ? 'true' : 'false'); });
+    if (push && history.replaceState) history.replaceState(null, '', key ? '#' + key : location.pathname);
+  };
+  make('', 'Alle', 0);
+  groups.forEach(function (g) {
+    make(g.getAttribute('data-cat'), g.querySelector('.hub-title').innerHTML, g.querySelectorAll('.tile').length);
+  });
+  bar.hidden = false;
+  apply(location.hash.slice(1), false);
+  window.addEventListener('hashchange', function () { apply(location.hash.slice(1), false); });
+})();
