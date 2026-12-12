@@ -45,12 +45,52 @@
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/logo-96.png" width="34" height="34" alt="">Milligate</a>
+    <a class="brand" href="/"><img src="/assets/img/logo-96.png" width="34" height="34" alt="">Milligate</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
-    <nav class="main" id="nav" aria-label="Main">
-      <a href="veranstalter/">Für Veranstalter</a><a href="preise/">Preise</a><a href="besucher/">Für Besucher</a><a class="nav-partner" href="partner/">Partner werden</a><a href="support/">Hilfe</a>
+    <nav class="main" id="nav" aria-label="Hauptmenü">
+      <div class="nav-item">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-veranstalter">Für Veranstalter</button>
+        <div class="nav-panel nav-panel-wide" id="nav-veranstalter">
+          <div class="nav-col">
+            <p class="nav-head">Milligate für Veranstalter</p>
+            <ul>
+              <li><a href="/veranstalter/">Alle Funktionen<small>Ticketverkauf, Sitzplan, Einlass</small></a></li>
+              <li><a href="/scanner/">Scanner-App<small>Einlass per QR-Code für dein Team</small></a></li>
+              <li><a class="nav-em" href="/partner/">Partner werden<small>Persönlich einrichten lassen</small></a></li>
+              <li><a href="/event-einreichen/">Event einreichen<small>Kostenlos vorgestellt werden</small></a></li>
+            </ul>
+          </div>
+          <div class="nav-col">
+            <p class="nav-head">Für dein Event</p>
+            <ul>
+              <li><a href="/maturaball/">Maturabälle</a></li>
+              <li><a href="/party/">Partys &amp; Clubnächte</a></li>
+              <li><a href="/konzerte/">Konzerte</a></li>
+              <li><a href="/vereinsfeste/">Vereins- &amp; Firmenfeste</a></li>
+              <li><a href="/einlass/">Einlass per QR-Code</a></li>
+              <li><a class="nav-all" href="/anwendungen/">Alle Anwendungen →</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/preise/">Preise</a>
+      <a class="nav-link" href="/ratgeber/">Ratgeber</a>
+      <div class="nav-item">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-besucher">Für Besucher</button>
+        <div class="nav-panel" id="nav-besucher">
+          <div class="nav-col">
+            <ul>
+              <li><a href="/besucher/">Die Milligate-App<small>Tickets kaufen und vorzeigen</small></a></li>
+              <li><a href="/was-ist-los/">Was ist los?<small>Event-Tipps fürs Wochenende</small></a></li>
+              <li><a href="/linz/wochenende/">Linz am Wochenende<small>Jeden Donnerstag neu</small></a></li>
+              <li><a href="/warteliste/">Zum Start benachrichtigen</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/support/">Hilfe</a>
       <div class="nav-cta">
-        <a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a>
+        <a class="lang" href="/en/" hreflang="en" lang="en" title="English">EN</a>
         <a class="btn btn-line btn-sm" href="https://studio.milligateapp.com/login">Login</a>
         <a class="btn btn-dark btn-sm" href="https://studio.milligateapp.com/register">Kostenlos starten</a>
       </div>
@@ -121,15 +161,15 @@
 </div></section>
 <section class="block"><div class="wrap">
   <div class="head center"><div class="kicker">Für jedes Event</div><h2>Gemacht für dein Event</h2><p>Egal ob Ball, Clubnacht oder Konzert – Milligate passt sich an.</p></div>
-  <div class="uses">
-    <a class="use reveal" href="maturaball/"><h3>Maturabälle</h3><p>Flanier- und Sitzplatzkarten, Saalplan, Einlass am Ballabend.</p><span class="more">Mehr erfahren →</span></a>
-    <a class="use reveal" href="party/"><h3>Partys &amp; Clubnächte</h3><p>Vorverkauf, Kontingente und Altersgrenze 16+ oder 18+.</p><span class="more">Mehr erfahren →</span></a>
-    <a class="use reveal" href="konzerte/"><h3>Konzerte</h3><p>Sitzplan mit Platzwahl, Sitz- und Stehplätze kombiniert.</p><span class="more">Mehr erfahren →</span></a>
-    <a class="use reveal" href="vereinsfeste/"><h3>Vereins- &amp; Firmenfeste</h3><p>Keine Fixkosten, Gratis-Events ohne Gebühr, Helfer scannen mit dem eigenen Handy.</p><span class="more">Mehr erfahren →</span></a>
-    <a class="use reveal" href="einlass/"><h3>Einlass per QR-Code</h3><p>Scanner-App für dein Team, Ergebnis in Sekunden.</p><span class="more">Mehr erfahren →</span></a>
-    <a class="use reveal" href="ratgeber/"><h3>Ratgeber</h3><p>Maturaball-Checkliste, Ticketpreis-Rechner und mehr.</p><span class="more">Zum Ratgeber →</span></a>
+  <div class="card-grid">
+    <a class="tile reveal" href="maturaball/"><h3>Maturabälle</h3><p>Flanier- und Sitzplatzkarten, Saalplan, Einlass am Ballabend.</p><span class="more">Mehr erfahren →</span></a>
+    <a class="tile reveal" href="party/"><h3>Partys &amp; Clubnächte</h3><p>Vorverkauf, Kontingente und Altersgrenze 16+ oder 18+.</p><span class="more">Mehr erfahren →</span></a>
+    <a class="tile reveal" href="konzerte/"><h3>Konzerte</h3><p>Sitzplan mit Platzwahl, Sitz- und Stehplätze kombiniert.</p><span class="more">Mehr erfahren →</span></a>
+    <a class="tile reveal" href="vereinsfeste/"><h3>Vereins- &amp; Firmenfeste</h3><p>Keine Fixkosten, Gratis-Events ohne Gebühr, Helfer scannen mit dem eigenen Handy.</p><span class="more">Mehr erfahren →</span></a>
+    <a class="tile reveal" href="einlass/"><h3>Einlass per QR-Code</h3><p>Scanner-App für dein Team, Ergebnis in Sekunden.</p><span class="more">Mehr erfahren →</span></a>
+    <a class="tile reveal" href="ratgeber/"><h3>Ratgeber</h3><p>Maturaball-Checkliste, Ticketpreis-Rechner und mehr.</p><span class="more">Zum Ratgeber →</span></a>
   </div>
-  <p class="center-note">Neu für Besucher: <a href="linz/wochenende/">Was ist los in Linz? Unsere Tipps fürs Wochenende →</a></p>
+  <p class="center-note"><a class="btn btn-line" href="anwendungen/">Alle Anwendungen ansehen →</a></p>
 </div></section>
 <section class="block founders"><div class="wrap">
   <div class="head center"><div class="kicker">Gründungspartner-Programm</div><h2>Für die ersten 20 Veranstalter</h2><p>Wir starten bewusst klein und kümmern uns persönlich um jedes Event. Dafür bekommst du als Gründungspartner mehr als nur eine Software.</p></div>
@@ -177,14 +217,15 @@
 <footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div>
-        <a class="brand" href="./"><img src="assets/img/logo-96.png" width="34" height="34" alt="">Milligate</a>
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/assets/img/logo-96.png" width="34" height="34" alt="">Milligate</a>
         <p>Ticketing für Veranstalter in Österreich – mit 100 % Ticketerlös für dich.</p>
         <p><a href="mailto:ketaneren@gmail.com">ketaneren@gmail.com</a></p>
       </div>
-      <div><h3>Produkt</h3><ul><li><a href="veranstalter/">Für Veranstalter</a></li><li><a href="preise/">Preise</a></li><li><a href="besucher/">Für Besucher</a></li><li><a href="linz/wochenende/">Was ist los in Linz?</a></li><li><a href="partner/">Partner werden</a></li><li><a href="maturaball/">Maturaball-Tickets</a></li><li><a href="scanner/">Scanner-App</a></li><li><a href="https://studio.milligateapp.com/login">Creator Studio</a></li></ul></div>
-      <div><h3>Unternehmen</h3><ul><li><a href="support/">Hilfe &amp; Support</a></li><li><a href="ratgeber/">Ratgeber</a></li><li><a href="ratgeber/event-bewerben/">Event bewerben</a></li><li><a href="impressum/">Impressum</a></li></ul></div>
-      <div><h3>Rechtliches</h3><ul><li><a href="datenschutz/">Datenschutz</a></li><li><a href="konto-loeschen/">Konto löschen</a></li><li><a href="https://studio.milligateapp.com/agb">AGB</a></li></ul></div>
+      <div><h3>Für Veranstalter</h3><ul><li><a href="/veranstalter/">Alle Funktionen</a></li><li><a href="/preise/">Preise</a></li><li><a href="/anwendungen/">Anwendungen</a></li><li><a href="/scanner/">Scanner-App</a></li><li><a href="/partner/">Partner werden</a></li><li><a href="/event-einreichen/">Event einreichen</a></li><li><a href="https://studio.milligateapp.com/login">Creator Studio</a></li></ul></div>
+      <div><h3>Für Besucher</h3><ul><li><a href="/besucher/">Die Milligate-App</a></li><li><a href="/was-ist-los/">Was ist los?</a></li><li><a href="/linz/wochenende/">Linz am Wochenende</a></li><li><a href="/warteliste/">Zum Start benachrichtigen</a></li></ul></div>
+      <div><h3>Ratgeber</h3><ul><li><a href="/ratgeber/">Alle Ratgeber</a></li><li><a href="/ratgeber/maturaball-checkliste/">Maturaball-Checkliste</a></li><li><a href="/ratgeber/ticketpreis-kalkulieren/">Ticketpreis kalkulieren</a></li><li><a href="/ratgeber/event-bewerben/">Event bewerben</a></li></ul></div>
+      <div><h3>Hilfe &amp; Rechtliches</h3><ul><li><a href="/support/">Hilfe &amp; Support</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="https://studio.milligateapp.com/agb">AGB</a></li><li><a href="/konto-loeschen/">Konto löschen</a></li></ul></div>
     </div>
     <div class="bottom"><span>© <span id="year">2026</span> Milligate · Eren Ketan. Alle Rechte vorbehalten.</span><span>Gemacht in Linz, Oberösterreich</span></div>
   </div>
